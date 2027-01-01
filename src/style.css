@@ -131,17 +131,16 @@ h1 {
   z-index: 1;
   grid-column: 6 / 13;
   min-width: 0;
-  min-height: 100dvh;
+  height: 100dvh;
+  align-self: start;
   overflow: hidden;
   background: oklch(0.74 0.07 85);
 }
 .portrait img {
+  display: block;
   width: 100%;
   height: 100%;
-  min-height: 100dvh;
-  display: block;
-  object-fit: cover;
-  object-position: 52% center;
+  object-fit: contain;
 }
 .portrait-vignette {
   position: absolute;
@@ -276,10 +275,8 @@ h1 {
     grid-column: 1;
     grid-row: 1;
     width: 100%;
-    height: 46dvh;
-    min-height: 300px;
+    height: min(100vw, 75dvh);
   }
-  .portrait img { min-height: 300px; height: 46dvh; object-position: 50% 38%; }
   .photo-caption { right: 20px; bottom: 18px; left: 20px; font-size: 10px; }
   .story {
     grid-column: 1;
