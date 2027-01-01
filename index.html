@@ -29,11 +29,6 @@
     <symbol id="icon-pause" viewBox="0 0 24 24">
       <path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" fill="currentColor"/>
     </symbol>
-    <symbol id="icon-upload" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6h14v-6"/>
-      </g>
-    </symbol>
   </svg>
 
   <div id="bee-field" class="bee-field" aria-hidden="true"></div>
@@ -68,16 +63,12 @@
         </div>
 
         <div class="player-actions">
-          <button id="select-song" class="primary-button" type="button">
-            <svg aria-hidden="true"><use href="#icon-upload"/></svg>
-            <span>Сменить MP3</span>
-          </button>
           <button id="motion-toggle" class="motion-button" type="button" aria-pressed="false">
             <span class="motion-mark" aria-hidden="true"></span>
             <span id="motion-label">Пчёлки летают</span>
           </button>
         </div>
-        <p class="player-hint">Песня запускается автоматически, если это разрешил браузер. Можно выбрать другой MP3.</p>
+        <p class="player-hint">Песня запускается автоматически, если это разрешил браузер.</p>
       </div>
     </section>
 
@@ -88,7 +79,6 @@
     </section>
   </main>
 
-  <input id="song-input" type="file" accept="audio/mpeg,audio/mp3,.mp3" hidden>
   <audio id="audio" src="./assets/kto-pchelok-uvazhaet.mp3" preload="auto" loop></audio>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

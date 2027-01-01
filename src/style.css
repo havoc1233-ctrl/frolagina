@@ -204,25 +204,6 @@ h1 {
 }
 .play-icon { position: absolute; inset: 19px; width: 26px; height: 26px; }
 .player-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 18px; }
-.primary-button {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1px solid var(--button-bg);
-  border-radius: 0;
-  padding: 12px 20px;
-  color: var(--button-text);
-  background: var(--button-bg);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out), transform 180ms var(--ease-out);
-}
-.primary-button svg { width: 19px; height: 19px; }
-.primary-button:hover { color: var(--ink); background: transparent; }
-.primary-button:active { transform: scale(0.97); }
 .motion-button {
   display: inline-flex;
   min-height: 48px;

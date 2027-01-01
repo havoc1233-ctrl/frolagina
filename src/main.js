@@ -1,8 +1,6 @@
 const beeField = document.querySelector('#bee-field');
 const motionToggle = document.querySelector('#motion-toggle');
 const motionLabel = document.querySelector('#motion-label');
-const songInput = document.querySelector('#song-input');
-const selectSong = document.querySelector('#select-song');
 const playButton = document.querySelector('#play-button');
 const playIconUse = document.querySelector('#play-icon-use');
 const audio = document.querySelector('#audio');
@@ -14,9 +12,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const progressLength = 182.21;
 let flights = [];
 let motionEnabled = !reducedMotion.matches;
-let objectUrl = null;
-let selectedFileName = 'Кто пчёлок уважает';
-let hasSong = true;
+const trackName = 'Кто пчёлок уважает';
 let toastTimer = 0;
 let resizeTimer = 0;
 
@@ -125,11 +121,6 @@ function setPlayState(isPlaying) {
 }
 
 async function playSong() {
-  if (!hasSong) {
-    songInput.click();
-    return;
-  }
-
   try {
     await audio.play();
   } catch (error) {
@@ -138,60 +129,33 @@ async function playSong() {
     if (error.name === 'NotAllowedError') {
       showToast('Браузер разрешит звук после нажатия кнопки.');
     } else if (error.name !== 'AbortError') {
-      showToast('Не удалось запустить MP3. Попробуйте пересохранить файл.');
+      showToast('Не удалось запустить песню.');
     }
   }
 }
 
-function chooseSong() {
-  songInput.click();
-}
-
-selectSong.addEventListener('click', chooseSong);
 playButton.addEventListener('click', () => {
-  if (!hasSong || audio.paused) {
+  if (audio.paused) {
     playSong();
   } else {
     audio.pause();
   }
 });
 
-songInput.addEventListener('change', async () => {
-  const file = songInput.files?.[0];
-  if (!file) return;
-
-  const looksLikeMp3 = /\.mp3$/i.test(file.name) || ['audio/mpeg', 'audio/mp3'].includes(file.type);
-  if (!looksLikeMp3) {
-    songInput.value = '';
-    showToast('Нужен файл в формате MP3.');
-    return;
-  }
-
-  if (objectUrl) URL.revokeObjectURL(objectUrl);
-  objectUrl = URL.createObjectURL(file);
-  selectedFileName = file.name;
-  hasSong = true;
-  audio.src = objectUrl;
-  audio.load();
-  trackStatus.textContent = `Загружаем · ${selectedFileName}`;
-  selectSong.querySelector('span').textContent = 'Сменить MP3';
-  await playSong();
-});
-
 audio.addEventListener('loadedmetadata', () => {
   const duration = formatTime(audio.duration);
-  trackStatus.textContent = `${selectedFileName}${duration ? ` · ${duration}` : ''}`;
+  trackStatus.textContent = `${trackName}${duration ? ` · ${duration}` : ''}`;
 });
 
 audio.addEventListener('play', () => {
   setPlayState(true);
-  trackStatus.textContent = `Играет · ${selectedFileName}`;
+  trackStatus.textContent = `Играет · ${trackName}`;
   flights.forEach((flight) => flight.updatePlaybackRate(1.1));
 });
 
 audio.addEventListener('pause', () => {
   setPlayState(false);
-  if (hasSong) trackStatus.textContent = `Пауза · ${selectedFileName}`;
+  trackStatus.textContent = `Пауза · ${trackName}`;
   flights.forEach((flight) => flight.updatePlaybackRate(1));
 });
 
@@ -201,11 +165,9 @@ audio.addEventListener('timeupdate', () => {
 });
 
 audio.addEventListener('error', () => {
-  if (!hasSong) return;
-  hasSong = false;
   setPlayState(false);
-  trackStatus.textContent = 'Не удалось прочесть MP3. Выберите другой файл';
-  showToast('Файл повреждён или сохранён не в формате MP3.');
+  trackStatus.textContent = 'Не удалось загрузить песню';
+  showToast('Не удалось воспроизвести песню.');
 });
 
 motionToggle.addEventListener('click', () => {
@@ -236,10 +198,6 @@ reducedMotion.addEventListener('change', (event) => {
   motionEnabled = false;
   syncMotionControl();
   setupBees();
-});
-
-window.addEventListener('beforeunload', () => {
-  if (objectUrl) URL.revokeObjectURL(objectUrl);
 });
 
 syncMotionControl();
